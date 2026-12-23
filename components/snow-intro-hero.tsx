@@ -904,7 +904,7 @@ export function SnowIntroHero() {
               유독 환하게 내리던 눈.
             </h1>
             <p
-              className="hero-line mt-[clamp(15.2px,2.78vw,25.3px)] ml-[clamp(3px,0.5vw,6px)] max-w-[34rem] break-keep text-[clamp(0.718rem,2.223vw,0.812rem)] font-light leading-[1.85] text-[#a9a398] sm:whitespace-nowrap"
+              className="hero-line mt-[clamp(15.2px,2.78vw,25.3px)] ml-[clamp(3px,0.5vw,6px)] max-w-[34rem] break-keep text-[clamp(0.646rem,2vw,0.731rem)] font-light leading-[1.85] text-[#a9a398] sm:whitespace-nowrap"
               style={{ "--d": "368ms" } as React.CSSProperties}
             >
               함께 웃으며 지나쳤던 눈 내리던 그 밤이, 당신 곁에서 오래 머물기를.
@@ -916,7 +916,7 @@ export function SnowIntroHero() {
               <button
                 type="button"
                 onClick={() => openView("piece")}
-                className="relative inline-flex cursor-pointer items-center rounded-full bg-white/[0.02] px-[clamp(22px,5vw,28px)] py-[clamp(11px,2.6vw,13px)] text-[clamp(11px,2.8vw,12px)] font-medium tracking-[0.08em] text-[#e9e3d8] shadow-[0_0_16px_0px_rgba(245,224,190,0.028)] transition-[background-color,box-shadow,transform] duration-500 hover:bg-white/[0.06] hover:shadow-[0_0_20px_0px_rgba(245,224,190,0.055)] active:scale-[0.98]"
+                className="relative inline-flex cursor-pointer items-center rounded-full border border-[#a3b0bf]/25 bg-white/[0.02] px-[clamp(22px,5vw,28px)] py-[clamp(11px,2.6vw,13px)] text-[clamp(11px,2.8vw,12px)] font-medium tracking-[0.08em] text-[#e9e3d8] shadow-[0_0_16px_0px_rgba(245,224,190,0.028)] transition-[background-color,border-color,box-shadow,transform] duration-500 hover:border-[#bfc8d4]/40 hover:bg-white/[0.06] hover:shadow-[0_0_20px_0px_rgba(245,224,190,0.055)] active:scale-[0.98]"
               >
                 <SnowCap variant="dark" seed={0.8} />
                 <span>스노우볼 보기</span>
@@ -924,7 +924,7 @@ export function SnowIntroHero() {
               <button
                 type="button"
                 onClick={() => openView("purchase")}
-                className="relative inline-flex cursor-pointer items-center rounded-full bg-white/[0.02] px-[clamp(22px,5vw,28px)] py-[clamp(11px,2.6vw,13px)] text-[clamp(11px,2.8vw,12px)] font-medium tracking-[0.08em] text-[#e9e3d8] shadow-[0_0_16px_0px_rgba(245,224,190,0.028)] transition-[background-color,box-shadow,transform] duration-500 hover:bg-white/[0.06] hover:shadow-[0_0_20px_0px_rgba(245,224,190,0.055)] active:scale-[0.98]"
+                className="relative inline-flex cursor-pointer items-center rounded-full border border-[#a3b0bf]/25 bg-white/[0.02] px-[clamp(22px,5vw,28px)] py-[clamp(11px,2.6vw,13px)] text-[clamp(11px,2.8vw,12px)] font-medium tracking-[0.08em] text-[#e9e3d8] shadow-[0_0_16px_0px_rgba(245,224,190,0.028)] transition-[background-color,border-color,box-shadow,transform] duration-500 hover:border-[#bfc8d4]/40 hover:bg-white/[0.06] hover:shadow-[0_0_20px_0px_rgba(245,224,190,0.055)] active:scale-[0.98]"
               >
                 <SnowCap variant="dark" seed={2.4} />
                 <span>구매하기</span>

@@ -101,7 +101,7 @@ export function SnowCap({
   const seamLine = buildSmooth(botPts);
 
   return (
-    <span ref={wrapRef} aria-hidden className="pointer-events-none absolute inset-0 overflow-visible">
+    <span ref={wrapRef} aria-hidden className="pointer-events-none absolute -inset-[1px] overflow-visible">
       <svg
         width={w}
         height={h}

@@ -267,7 +267,7 @@ export function PurchaseStage({ active }: { active: boolean }) {
               <button
                 type="button"
                 onClick={() => setSubmittedTier(tier)}
-                className="relative flex h-[48px] w-full cursor-pointer items-center justify-center rounded-full bg-white/[0.02] px-7 text-[13px] font-medium tracking-[0.04em] text-[#e9e3d8] shadow-[0_0_16px_0px_rgba(245,224,190,0.028)] transition-[background-color,box-shadow,transform] duration-500 hover:bg-white/[0.06] hover:shadow-[0_0_20px_0px_rgba(245,224,190,0.055)] active:scale-[0.985]"
+                className="relative flex h-[48px] w-full cursor-pointer items-center justify-center rounded-full border border-[#a3b0bf]/25 bg-white/[0.02] px-7 text-[13px] font-medium tracking-[0.04em] text-[#e9e3d8] shadow-[0_0_16px_0px_rgba(245,224,190,0.028)] transition-[background-color,border-color,box-shadow,transform] duration-500 hover:border-[#bfc8d4]/40 hover:bg-white/[0.06] hover:shadow-[0_0_20px_0px_rgba(245,224,190,0.055)] active:scale-[0.985]"
               >
                 <SnowCap variant="dark" seed={1.6} />
                 <span className="relative grid place-items-center">
