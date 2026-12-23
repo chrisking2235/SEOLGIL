@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+:root {
+  --seolgil-header-h: clamp(77px, 12.75vw, 102px);
+  --background: #060708;
+  --foreground: #ece7dd;
+  --muted: #8a8e95;
+  --border: rgba(255, 255, 255, 0.08);
+  --surface: #0e0f12;
+  --header-fg: #efe9df;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-noto-sans-kr), "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+html::-webkit-scrollbar-corner {
+  width: 0;
+  height: 0;
+  display: none;
+  background: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── 사이트 헤더 · 모바일 전체 메뉴 (햄버거 3선 변형 애니메이션) ─── */
+
+.seolgil-burger-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--header-fg);
+  border-radius: 9999px;
+  transition:
+    transform 0.95s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.72s ease;
+  transform-origin: 50% 50%;
+}
+
+.seolgil-burger-line--top {
+  top: 50%;
+  transform: translateY(calc(-50% - 6px));
+}
+
+.seolgil-burger-line--mid {
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 1;
+}
+
+.seolgil-burger-line--bot {
+  top: 50%;
+  transform: translateY(calc(-50% + 6px));
+}
+
+.seolgil-burger-line--top[data-open="true"] {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.seolgil-burger-line--mid[data-open="true"] {
+  opacity: 0;
+}
+
+.seolgil-burger-line--bot[data-open="true"] {
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* ── 뒤로가기 화살표 (←) ──────────────────────────────── */
+.seolgil-burger-line--mid[data-back] {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.seolgil-burger-line--top[data-back] {
+  transform-origin: 0% 50%;
+  transform: translateY(-50%) scaleX(0.36) rotate(-10deg);
+}
+
+.seolgil-burger-line--bot[data-back] {
+  transform-origin: 0% 50%;
+  transform: translateY(-50%) scaleX(0.36) rotate(10deg);
+}
+
+/* 화살표 → 햄버거 복귀 시: origin 유지하면서 부드럽게 펴짐 */
+.seolgil-burger-line--top[data-back-leaving] {
+  transform-origin: 0% 50%;
+  transform: translateY(calc(-50% - 6px)) scaleX(1) rotate(0deg);
+}
+
+.seolgil-burger-line--bot[data-back-leaving] {
+  transform-origin: 0% 50%;
+  transform: translateY(calc(-50% + 6px)) scaleX(1) rotate(0deg);
+}
+
+@media (min-width: 768px) {
+  .seolgil-burger-line {
+    height: 2px;
+  }
+
+  .seolgil-burger-line--top {
+    transform: translateY(calc(-50% - 8px));
+  }
+
+  .seolgil-burger-line--bot {
+    transform: translateY(calc(-50% + 8px));
+  }
+
+  .seolgil-burger-line--top[data-back-leaving] {
+    transform-origin: 0% 50%;
+    transform: translateY(calc(-50% - 8px)) scaleX(1) rotate(0deg);
+  }
+
+  .seolgil-burger-line--bot[data-back-leaving] {
+    transform-origin: 0% 50%;
+    transform: translateY(calc(-50% + 8px)) scaleX(1) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seolgil-burger-line {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ─── 인트로: 재생 중에는 헤더 숨김 → 끝나면 천천히 등장 ─── */
+.site-header {
+  transition:
+    opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.7s ease,
+    backdrop-filter 0.7s ease;
+}
+
+html[data-intro] .site-header {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+/* ─── 히어로 ─── */
+.hero-canvas-blur {
+  filter: blur(7px);
+  transition: filter 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.02);
+}
+
+.hero-canvas-blur.is-clearing {
+  filter: blur(1px);
+}
+
+.hero-canvas-blur.is-purchase {
+  filter: blur(0.35px);
+}
+
+.hero-vignette {
+  background: radial-gradient(ellipse 120% 90% at 58% 38%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.hero-bottom-shade {
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.hero-bottom-shade.is-revealed {
+  opacity: 1;
+}
+
+.hero-line {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+  transition:
+    opacity 1.725s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.725s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.725s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.hero-copy.is-revealed .hero-line {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.hero-copy:not(.is-revealed) {
+  pointer-events: none;
+}
+
+.hero-scroll-cue {
+  opacity: 0;
+  transition: opacity 2s ease 1.2s;
+}
+
+.hero-scroll-cue.is-revealed {
+  opacity: 1;
+}
+
+.hero-scroll-line::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 236, 210, 0.85));
+  animation: hero-scroll 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes hero-scroll {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+
+/* ─── 스크롤 등장 ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line,
+  .reveal {
+    transition-duration: 0.01ms;
+    filter: none;
+  }
+  .hero-scroll-line::after {
+    animation: none;
+  }
+}
+
+/* 스크롤바 완전 숨김 (스크롤/휠 동작은 유지) */
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar,
+body::-webkit-scrollbar-corner,
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-track {
+  width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+  border: none !important;
+}
