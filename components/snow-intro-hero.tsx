@@ -389,7 +389,7 @@ export function SnowIntroHero() {
       const targetBuy = purchaseModeRef.current ? 1 : 0;
       if (buyT < targetBuy) buyT = Math.min(1, buyT + dt / (reduce ? 0.01 : 2.35));
       else if (buyT > targetBuy) buyT = Math.max(0, buyT - dt / (reduce ? 0.01 : 2.6));
-      if (buildT < targetBuy) buildT = Math.min(1, buildT + dt / (reduce ? 0.01 : 6.8));
+      if (buildT < targetBuy) buildT = Math.min(1, buildT + dt / (reduce ? 0.01 : 4.9));
       else if (buildT > targetBuy) buildT = Math.max(0, buildT - dt / (reduce ? 0.01 : 4.0));
       const b = easeInOutCubic(buyT);
 
@@ -890,13 +890,13 @@ export function SnowIntroHero() {
         <div className="mx-auto w-full max-w-6xl px-[clamp(22px,6vw,48px)] pb-[clamp(48px,10svh,124px)] md:pb-0">
           <div className="max-w-[30rem]">
             <p
-              className="hero-line ml-[clamp(3px,0.5vw,6px)] text-[clamp(10px,2.6vw,11.5px)] font-medium uppercase tracking-[0.32em] text-[#bdb4a5]"
+              className="hero-line ml-[clamp(3px,0.5vw,6px)] text-[clamp(9px,2.34vw,10.35px)] font-medium uppercase tracking-[0.32em] text-[#bdb4a5]"
               style={{ "--d": "0ms" } as React.CSSProperties}
             >
               Seolgil · Handmade Edition
             </p>
             <h1
-              className="hero-line mt-[clamp(12px,2.2vw,20px)] break-keep text-[clamp(1.75rem,6.4vw,3.15rem)] font-light leading-[1.24] tracking-[-0.02em] text-[#f3eee5]"
+              className="hero-line mt-[clamp(12px,2.2vw,20px)] break-keep text-[clamp(1.575rem,5.76vw,2.835rem)] font-light leading-[1.24] tracking-[-0.02em] text-[#f3eee5]"
               style={{ "--d": "184ms" } as React.CSSProperties}
             >
               가로등 아래서만
@@ -904,7 +904,7 @@ export function SnowIntroHero() {
               유독 환하게 내리던 눈.
             </h1>
             <p
-              className="hero-line mt-[clamp(15.2px,2.78vw,25.3px)] ml-[clamp(3px,0.5vw,6px)] max-w-[34rem] break-keep text-[clamp(0.798rem,2.47vw,0.9025rem)] font-light leading-[1.85] text-[#a9a398] sm:whitespace-nowrap"
+              className="hero-line mt-[clamp(15.2px,2.78vw,25.3px)] ml-[clamp(3px,0.5vw,6px)] max-w-[34rem] break-keep text-[clamp(0.718rem,2.223vw,0.812rem)] font-light leading-[1.85] text-[#a9a398] sm:whitespace-nowrap"
               style={{ "--d": "368ms" } as React.CSSProperties}
             >
               함께 웃으며 지나쳤던 눈 내리던 그 밤이, 당신 곁에서 오래 머물기를.
@@ -916,7 +916,7 @@ export function SnowIntroHero() {
               <button
                 type="button"
                 onClick={() => openView("piece")}
-                className="relative inline-flex cursor-pointer items-center rounded-full bg-white/[0.02] px-[clamp(22px,5vw,28px)] py-[clamp(11px,2.6vw,13px)] text-[clamp(11px,2.8vw,12px)] font-medium tracking-[0.08em] text-[#e9e3d8] transition-colors duration-500 hover:bg-white/[0.06] active:scale-[0.98]"
+                className="relative inline-flex cursor-pointer items-center rounded-full bg-white/[0.02] px-[clamp(22px,5vw,28px)] py-[clamp(11px,2.6vw,13px)] text-[clamp(11px,2.8vw,12px)] font-medium tracking-[0.08em] text-[#e9e3d8] shadow-[0_0_16px_0px_rgba(245,224,190,0.028)] transition-[background-color,box-shadow,transform] duration-500 hover:bg-white/[0.06] hover:shadow-[0_0_20px_0px_rgba(245,224,190,0.055)] active:scale-[0.98]"
               >
                 <SnowCap variant="dark" seed={0.8} />
                 <span>스노우볼 보기</span>
@@ -924,7 +924,7 @@ export function SnowIntroHero() {
               <button
                 type="button"
                 onClick={() => openView("purchase")}
-                className="relative inline-flex cursor-pointer items-center rounded-full bg-white/[0.02] px-[clamp(22px,5vw,28px)] py-[clamp(11px,2.6vw,13px)] text-[clamp(11px,2.8vw,12px)] font-medium tracking-[0.08em] text-[#e9e3d8] transition-colors duration-500 hover:bg-white/[0.06] active:scale-[0.98]"
+                className="relative inline-flex cursor-pointer items-center rounded-full bg-white/[0.02] px-[clamp(22px,5vw,28px)] py-[clamp(11px,2.6vw,13px)] text-[clamp(11px,2.8vw,12px)] font-medium tracking-[0.08em] text-[#e9e3d8] shadow-[0_0_16px_0px_rgba(245,224,190,0.028)] transition-[background-color,box-shadow,transform] duration-500 hover:bg-white/[0.06] hover:shadow-[0_0_20px_0px_rgba(245,224,190,0.055)] active:scale-[0.98]"
               >
                 <SnowCap variant="dark" seed={2.4} />
                 <span>구매하기</span>
